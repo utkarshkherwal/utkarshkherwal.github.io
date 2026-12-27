@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Utkarsh Kherwal</title>
+<meta name="claude:search" content="Personal portfolio website of Utkarsh Kherwal, a health economics researcher. Shows current research papers, past projects, skills, experience and photographs, with details that open in pop-outs and a small calculator explaining catastrophic health spending. A lakeside photograph fills the first screen and turns from day to dusk with the dark mode switch.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Utkarsh Kherwal works on health economics in India: household health spending, public health budgets and programme costing.">
+<meta property="og:title" content="Utkarsh Kherwal">
+<meta property="og:description" content="Health economics research on household spending, public budgets and programme costs in India.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://utkarshkherwal.github.io/">
+<meta property="og:image" content="https://utkarshkherwal.github.io/images/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://utkarshkherwal.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%237cade7'/%3E%3Crect y='19' width='32' height='13' fill='%233a1d3d'/%3E%3Ccircle cx='21' cy='11' r='5' fill='%23fff'/%3E%3C/svg%3E">
+<script>
+// Runs first so the page never flashes the wrong theme.
+try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t } catch {}
+document.documentElement.classList.add('loading');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Source+Serif+4:opsz,wght@8..60,400..700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Source+Serif+4:opsz,wght@8..60,400..700&display=swap"><style>#load{display:none}</style></noscript>
+<link rel="preload" href="style.css" as="style">
+<style>
+/* Loading screen and the blocky mini. These sit in the page itself so they can appear before anything else arrives. */
+#load{position:fixed;inset:0;z-index:50;display:grid;place-content:center;justify-items:center;color:#24122a;font:600 17px/1.5 system-ui,sans-serif;
+  background:linear-gradient(#72a0dc,#9bc7ec 45%,#b4c6d9 60%,#7d9fbd);transition:opacity .6s,visibility .6s;animation:give-up .1s 10s forwards!important}
+:root[data-theme=dark] #load{color:#f7edf1;background:linear-gradient(#130c21,#5a2c52 45%,#985862 60%,#1d1220)}
+@media(prefers-color-scheme:dark){:root:not([data-theme]) #load{color:#f7edf1;background:linear-gradient(#130c21,#5a2c52 45%,#985862 60%,#1d1220)}}
+#load.done{opacity:0;visibility:hidden}
+#load>*{animation:appear .4s .25s backwards}
+#load .mini{--u:4.4px}
+#load>i{width:min(300px,70vw);height:9px;margin:2px 0 18px;background:repeating-linear-gradient(90deg,#24122a 0 22px,#574560 22px 44px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 25% 75%,transparent);mask-image:linear-gradient(90deg,transparent,#000 25% 75%,transparent);animation:appear .4s .25s backwards,ground .7s linear infinite}
+:root[data-theme=dark] #load>i{background-image:repeating-linear-gradient(90deg,#f3b8a2 0 22px,#8d4a5f 22px 44px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme]) #load>i{background-image:repeating-linear-gradient(90deg,#f3b8a2 0 22px,#8d4a5f 22px 44px)}}
+@keyframes appear{from{opacity:0}}
+@keyframes give-up{to{opacity:0;visibility:hidden}}
+@keyframes ground{to{background-position:-44px 0}}
+
+.mini{--u:2.3px;--turn:-22deg;position:relative;display:block;width:calc(16*var(--u));height:calc(27*var(--u));filter:drop-shadow(0 0 1px #fff9)}
+.mini *{transform-style:preserve-3d}
+.mini .body{position:absolute;inset:0;transform:rotateZ(var(--flip,0deg)) rotateX(-10deg) rotateY(var(--turn));transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.mini .part{position:absolute;width:calc(var(--w)*var(--u));height:calc(var(--h)*var(--u));left:calc(var(--x)*var(--u));top:calc(var(--y)*var(--u));transform-origin:50% 0}
+.mini .part b{position:absolute;left:50%;top:50%;background-size:100% 100%;image-rendering:pixelated;backface-visibility:hidden}
+.mini .mask,.mini .burger{visibility:hidden}.mini.masked .mask{visibility:visible}
+.mini .burger{transform:translateZ(calc(7*var(--u)))}
+.mini .web{position:absolute;left:50%;bottom:calc(100% - 2*var(--u));width:2px;height:130vh;margin-left:-1px;background:var(--ink,#24122a);transform:scaleY(0);transform-origin:50% 100%}
+.mini .head{transform-origin:50% 100%;animation:nod 4s ease-in-out infinite alternate}
+.mini.walk{--turn:58deg}.mini.walk.back{--turn:-58deg}
+.mini.walk .one{animation:step .5s ease-in-out infinite alternate}.mini.walk .two{animation:step .5s ease-in-out -.5s infinite alternate}
+.mini.walk{animation:bob .25s ease-in-out infinite alternate}
+.mini.wave .arm.two{animation:wave .32s ease-in-out infinite alternate}
+.mini.swing{--turn:50deg;--flip:13deg;transform-origin:50% -88vh;translate:0 -20px;animation:pendulum .75s ease-in-out infinite alternate}.mini.swing.back{--turn:-50deg;--flip:-13deg}
+.mini.swing .web{transform:none}
+.mini.swing .arm.one{transform:rotateX(172deg)}.mini.swing .arm.two{transform:rotateX(-35deg)}
+.mini.swing .leg.one{transform:rotateX(48deg)}.mini.swing .leg.two{transform:rotateX(-28deg)}
+.mini.hang{--flip:180deg;--turn:22deg;translate:0 -26px;transform-origin:50% -88vh;animation:sway 5s ease-in-out infinite alternate}
+.mini.hang .web{transform:none;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.mini.hang .burger{visibility:visible;animation:bites 12s step-end infinite}
+.mini.hang .arm.one{transform:rotateX(78deg) rotateZ(22deg);animation:munch .55s ease-in-out infinite alternate}
+.mini.hang .arm.two{transform:rotateX(78deg) rotateZ(-22deg);animation:munch .55s ease-in-out infinite alternate}
+.mini.hang .head{animation:chew .55s ease-in-out infinite alternate}
+.mini .arm,.mini .leg{transition:transform .5s cubic-bezier(.16,1,.3,1)}
+@keyframes pendulum{from{rotate:3deg}to{rotate:-3deg}}
+@keyframes sway{from{rotate:-.5deg}to{rotate:.5deg}}
+@keyframes munch{to{translate:0 calc(-.6*var(--u))}}
+@keyframes chew{to{transform:rotateX(7deg)}}
+@keyframes bites{0%{scale:1}28%{scale:.8}52%{scale:.6}74%{scale:.4}92%{scale:0}}
+@keyframes nod{from{transform:rotateY(-9deg)}to{transform:rotateY(12deg) rotateX(3deg)}}
+@keyframes step{from{transform:rotateX(36deg)}to{transform:rotateX(-36deg)}}
+@keyframes bob{to{translate:0 calc(-.7*var(--u))}}
+@keyframes wave{from{transform:rotateZ(135deg)}to{transform:rotateZ(165deg)}}
+@media(prefers-reduced-motion:reduce){.mini,.mini *,#load>i{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="load" role="status">
+  <span class="mini walk"></span><i></i><span>Getting things ready</span>
+</div>
+<script>
+// Draws the mini: five kinds of box, each face painted from a tiny pixel map.
+function buildMini(el) {
+  const ink = { H:'#1d1719', h:'#332a2c', S:'#b9794f', s:'#a56a43', W:'#ffffff', E:'#20151a', B:'#2a1c1c', M:'#7d3a34', R:'#d0212f', r:'#8f1420', U:'#2450a8', u:'#1c3f88', G:'#d9dde6', g:'#8a93a5', T:'#d98b3a', t:'#f0b765', L:'#5fae45', P:'#5b2f1d', C:'#ffcc3f' };
+  const art = {
+    face: 'HhHHhHHhHH|HHHhHHHHhH|HHHHHhHHHH|HHSHHSSHHH|HSBBSSBBSH|SSSSSSSSSS|SSESSSSESS|SSESssSESS|SSMSSSSMSS|SSSWWWWSSS',
+    side: 'HHhHHHhHHH|HhHHHHHHhH|HHHHhHHHHH|HHHhHHHHHS|HHHHHHHHSS|HhHHHSHSSS|HHHHSsSSSS|HHHSSSSSSS|hHSSSSSSSS|SSSSSSSSSS',
+    back: 'HHhHHHhHHH|HhHHHHHHhH|HHHHhHHHHH|HHHhHHHhHH|HhHHHHHHHH|HHHHhHHHhH|HHhHHHHHHH|HHHHHHhHHH|SHHhHHHHHS|SSSSSSSSSS',
+    top: 'HHhH|hHHH|HHHh|HhHH', skin: 'S',
+    chest: 'URrRRrRU|URRRRRRU|UrWRRWrU|URWRRWRU|URWWWWRU|UrRWWRrU|uURRRRUu|UURrRRUU|uRRRRrRu', spine: 'URrRRrRU|URRRRRRU|UrRRRRrU|URRrRRRU|URRRRRRU|UrRRRRrU|uURRRRUu|UURrRRUU|uRRRRrRu',
+    flank: 'UUuU|UUUU|uUUU|UUUu|UUUU|RRrR', sleeve: 'RrR|RRR|rRr|UUU|UuU|UUU|GgG|RRR|RrR', shoulder: 'R', leg: 'UUuU|UUUU|uUUU|RRRR|RrRr|RRRR|rRRr', sole: 'r',
+    mask: 'RRRrrRRRRR|RrRRRRrRrR|RRREERRRRR|REEERREEER|REWWEEWWER|REWWEEWWER|RREWEEWERR|RrREEEERrR|RRRRrRRRRR|RRrRRRRrRR', hood: 'RRrRRRrRRR|RrRRrRRRrR|RRRrRRrRRR|RRrRRRRrRR|rRRRRrRRRr|RRRrRRRRRR|RrRRRRrRRR|RRRRrRRRrR|RRrRRRRrRR|RRRRRRRRRR',
+    bun: 'TtTTtT|TTTTTT|LLLLLL|CCPPCC|PPPPPP|TTTTTT', crust: 'TtT|tTT|TTt'
+  };
+  const paint = (name, light) => {
+    const rows = art[name].split('|'), c = document.createElement('canvas'), g = c.getContext('2d');
+    c.width = rows[0].length; c.height = rows.length;
+    rows.forEach((row, y) => [...row].forEach((p, x) => { g.fillStyle = ink[p]; g.fillRect(x, y, 1, 1); }));
+    if (light) { g.fillStyle = light; g.fillRect(0, 0, c.width, c.height); }
+    return `url(${c.toDataURL()})`;
+  };
+  // name, x, y, width, height, depth, then art for front, sides, back, top, underside
+  const parts = [
+    ['leg one', 4, 19, 4, 7, 4, 'leg', 'leg', 'leg', 'shoulder', 'sole'], ['leg two', 8, 19, 4, 7, 4, 'leg', 'leg', 'leg', 'shoulder', 'sole'],
+    ['arm two', 1, 10, 3, 9, 4, 'sleeve', 'sleeve', 'sleeve', 'shoulder', 'shoulder'], ['arm one', 12, 10, 3, 9, 4, 'sleeve', 'sleeve', 'sleeve', 'shoulder', 'shoulder'],
+    ['chest', 4, 10, 8, 9, 5, 'chest', 'flank', 'spine', 'shoulder', 'shoulder'], ['head', 3, 0, 10, 10, 9, 'face', 'side', 'back', 'top', 'skin'],
+    ['mask', 2.6, -.4, 10.8, 10.8, 9.8, 'mask', 'hood', 'hood', 'hood', 'hood'], ['burger', 5, 9.4, 6, 4.6, 5, 'bun', 'bun', 'bun', 'crust', 'crust']
+  ];
+  const body = document.createElement('span');
+  body.className = 'body';
+  for (const [name, x, y, w, h, d, front, side, back, top, under] of parts) {
+    const part = document.createElement('span');
+    part.className = 'part ' + name;
+    part.style.cssText = `--x:${x};--y:${y};--w:${w};--h:${h}`;
+    const face = (pic, fw, fh, turn, out, light) => {
+      const b = document.createElement('b');
+      b.style.cssText = `width:calc(${fw}*var(--u) + .9px);height:calc(${fh}*var(--u) + .9px);background-image:${paint(pic, light)};transform:translate(-50%,-50%) ${turn} translateZ(calc(${out / 2}*var(--u)))`;
+      part.append(b);
+    };
+    face(front, w, h, '', d);
+    face(back, w, h, 'rotateY(180deg)', d);
+    face(side, d, h, 'rotateY(90deg) scaleX(-1)', w, '#0002');
+    face(side, d, h, 'rotateY(-90deg)', w, '#0002');
+    face(top, w, d, 'rotateX(90deg)', h, '#fff2');
+    face(under, w, d, 'rotateX(-90deg)', h, '#0004');
+    body.append(part);
+  }
+  const web = document.createElement('i');
+  web.className = 'web';
+  el.append(web, body);
+}
+buildMini(document.querySelector('#load .mini'));
+// Called by script.js once the first screen is ready, or by the timer if that never happens.
+function loaded() {
+  document.documentElement.classList.remove('loading');
+  document.getElementById('load').classList.add('done');
+}
+const rescue = setTimeout(loaded, 9000);
+</script>
+<link rel="stylesheet" href="style.css">
+<a class="skip" href="#work">Skip to projects</a>
+
+<header>
+  <a class="me" href="#top">Utkarsh Kherwal</a>
+  <nav aria-label="Sections">
+    <a href="#work">Work</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#photos">Photos</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button id="theme" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+    <span class="track"><span class="orb"></span></span>
+  </button>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="clouds" aria-hidden="true"></div>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="view">
+    <img class="day" src="images/boat-day.jpg" width="1500" height="2000" alt="Utkarsh leaning on the turquoise railing of a boat, with a lake and hills in the background">
+    <img class="night" src="images/boat-night.jpg" width="1500" height="2000" alt="" aria-hidden="true">
+  </div>
+  <div class="intro">
+    <h1>Utkarsh Kherwal</h1>
+    <p>I am a research analyst at the Institute of Economic Growth. I study health economics in India: what families pay for care, how public health funds are budgeted, and what programmes cost to run.</p>
+    <p class="act"><a class="btn" href="#work">See my work</a> <a class="line" href="https://www.linkedin.com/in/utkarsh-kherwal-827561213/">LinkedIn</a></p>
+  </div>
+</section>
+
+<section class="band about" id="about">
+  <h2>Research built on household surveys</h2>
+  <p>I work with large survey datasets and build cost and economic evaluation models. The results go into reports and policy briefs. I also supervise and manage a cohort of research interns.</p>
+  <div class="lens"><img src="images/camera.jpg" width="1500" height="1000" loading="lazy" alt="Utkarsh photographing a mirror with a Canon camera"></div>
+  <p>I am currently writing two papers on catastrophic health spending and analysing the costs of India’s rice fortification supply chain.</p>
+</section>
+
+<section class="now" id="work">
+  <div class="band">
+    <h2>What I am working on now</h2>
+    <ul class="cards">
+      <li><button type="button" data-open="delivery" aria-haspopup="dialog"><h3>Trading distress for quality: catastrophic health spending in institutional delivery care in India</h3><span>View details</span></button></li>
+      <li><button type="button" data-open="overall" aria-haspopup="dialog"><h3>Catastrophic health spending overall</h3><span>View details</span></button></li>
+      <li><button type="button" data-open="rice" aria-haspopup="dialog"><h3>Economic analysis and costing of the rice fortification supply chain in India</h3><span>View details</span></button></li>
+    </ul>
+  </div>
+</section>
+
+<dialog id="delivery" aria-labelledby="delivery-title">
+  <button class="close" type="button" aria-label="Close">Close</button>
+  <h2 id="delivery-title">Trading distress for quality: catastrophic health spending in institutional delivery care in India</h2>
+  <div class="lead-paper">
+      <div>
+        <p>When women give birth in a private facility rather than a public one, do their families give up financial security for care they see as better or easier to reach? This paper, co-authored with Dr William Joe, looks at that question using two rounds of the National Sample Survey and more than 61,000 births in health facilities.</p>
+        <p>Births in private facilities were far more likely to lead to catastrophic spending, and the share of births affected rose between the two rounds.</p>
+        <p class="note">Prepared for the IHEPA 14th Annual Conference, December 2026.</p>
+      </div>
+      <figure class="chart">
+        <p class="key"><span class="r75">2017–18</span><span class="r80">2025</span></p>
+        <h4>Births where medical costs exceeded 10% of the household’s annual spending</h4>
+        <div class="row"><b>Public</b><div><p title="Public, 2017–18: 1.9%"><i class="r75" style="width:2.36%"></i>1.9%</p><p title="Public, 2025: 2.6%"><i class="r80" style="width:3.24%"></i>2.6%</p></div></div>
+        <div class="row"><b>Private</b><div><p title="Private, 2017–18: 54.6%"><i class="r75" style="width:68.2%"></i>54.6%</p><p title="Private, 2025: 66.6%"><i class="r80" style="width:83.19%"></i>66.6%</p></div></div>
+        <h4>Families who borrowed or sold assets to pay for the birth</h4>
+        <div class="row"><b>Public</b><div><p title="Public, 2017–18: 2.9%"><i class="r75" style="width:3.6%"></i>2.9%</p><p title="Public, 2025: 3.1%"><i class="r80" style="width:3.93%"></i>3.1%</p></div></div>
+        <div class="row"><b>Private</b><div><p title="Private, 2017–18: 9.5%"><i class="r75" style="width:11.91%"></i>9.5%</p><p title="Private, 2025: 13.6%"><i class="r80" style="width:17.01%"></i>13.6%</p></div></div>
+        <figcaption>Institutional deliveries, NSS 75th and 80th rounds. Private includes charitable facilities.</figcaption>
+      </figure>
+  </div>
+</dialog>
+
+<dialog id="overall" aria-labelledby="overall-title">
+  <button class="close" type="button" aria-label="Close">Close</button>
+  <h2 id="overall-title">Catastrophic health spending overall</h2>
+  <p>This paper extends the approach of the delivery care paper to all health care. It adds the 71st round of the National Sample Survey, so the analysis begins in 2014.</p>
+    <div class="rounds" role="img" aria-label="The delivery care paper uses NSS rounds 75 and 80. The overall paper uses NSS rounds 71, 75 and 80.">
+      <span></span><b>NSS 71<small>2014</small></b><b>NSS 75<small>2017–18</small></b><b>NSS 80<small>2025</small></b>
+      <span class="who">Delivery care</span><i class="off"></i><i class="start"></i><i class="end"></i>
+      <span class="who">All health care</span><i class="start"></i><i></i><i class="end"></i>
+    </div>
+
+    <div class="calc">
+      <div>
+        <h3>When does a health bill become catastrophic?</h3>
+        <p>Researchers often draw the line where health costs exceed 10% or 25% of a household’s total spending. Move the sliders to see how quickly a bill can reach that point.</p>
+        <label for="spend">Monthly household spending <output id="spendOut" for="spend">₹20,000</output></label>
+        <input id="spend" type="range" min="5000" max="60000" step="1000" value="20000">
+        <label for="bill">Health bills over the year <output id="billOut" for="bill">₹36,000</output></label>
+        <input id="bill" type="range" min="0" max="150000" step="1000" value="36000">
+      </div>
+      <div class="result">
+        <p class="big" id="share">15%</p>
+        <p id="verdict" aria-live="polite">of annual spending. Above the 10% line.</p>
+        <div class="bar" aria-hidden="true"><span id="fill" style="width:30%"></span><em style="left:20%">10%</em><em style="left:50%">25%</em></div>
+        <p class="note">This calculator is an illustration. It uses no data from the papers.</p>
+      </div>
+    </div>
+</dialog>
+
+<dialog id="rice" aria-labelledby="rice-title">
+  <button class="close" type="button" aria-label="Close">Close</button>
+  <h2 id="rice-title">Economic analysis and costing of the rice fortification supply chain in India</h2>
+  <p>Fortified rice contains added micronutrients such as iron, folic acid and vitamin B12. This project, funded by the Gates Foundation, looks at what it costs to get it from producers to the people who eat it.</p>
+  <p>The work is still in progress, so I am not sharing details yet.</p>
+</dialog>
+
+<section class="band past">
+  <h2>Projects I have worked on</h2>
+  <p class="lead">Some of this work is unpublished or confidential, so the descriptions are brief and leave out findings.</p>
+  <ul>
+    <li><h3>Economic Evaluation of the Free Drugs Service Initiative: Cost-Effectiveness Analysis of Out-of-Pocket Expenditure at Primary and Secondary Health Care Levels</h3><p>Supported the economic evaluation and cost-effectiveness analysis of the National Health Mission’s free medicines programme.</p></li>
+    <li><h3>Economic Evaluation of the Free Diagnostics Service Initiative: Cost-Effectiveness Analysis of Diagnostic Testing in Primary and Secondary Public Health Care Settings</h3><p>Supported the economic evaluation of the National Health Mission’s programme for free diagnostic tests in public health facilities.</p></li>
+    <li><h3>NHM budget analysis</h3><p>Analysed National Health Mission (NHM) budgets using the Records of Proceedings, which set out the funding approved for each state.</p></li>
+    <li><h3>Mapping Livelihood Activities, Disease Burden, and Occupational Health Risks in Selected Rural Regions of India</h3><p>Led the quantitative analysis for an assessment by the Institute of Economic Growth and the Child in Need Institute (CINI) of how work affects health in rural communities.</p></li>
+    <li><h3>Formal AYUSH Care Utilization in India: Insights from NSS 2024 for Sectoral Mainstreaming</h3><p>Co-authored a paper with Dr William Joe on who uses AYUSH care and what it costs them, using data from the 79th round of the National Sample Survey (NSS).</p></li>
+  </ul>
+  <h2 class="sub">Independent and academic projects</h2>
+  <ul>
+    <li><h3>Predicting poverty risk in India</h3><p>Used a logit model with state-clustered standard errors to predict household poverty risk from National Family Health Survey (NFHS-5) data. <a href="https://github.com/utkarshkherwal/Predicting-Poverty-Risk-in-India-Using-NFHS-5-Data">See the code</a></p></li>
+    <li><h3>Credit card fraud detection</h3><p>Built logistic regression and random forest models to detect fraudulent transactions, and handled the work from data cleaning to evaluation. <a href="https://github.com/utkarshkherwal/Credit-Card-Fraud-Detection">See the code</a></p></li>
+    <li><h3>Women’s work and violence against women</h3><p>Used NFHS-5 data and Stata to study the link between women’s employment and intimate partner violence. <a href="https://drive.google.com/file/d/16Nrl_V1QSQyUpctkP3EwKezRC06qSoI_/view?usp=sharing">Read the project</a></p></li>
+    <li><h3>Income and life satisfaction in India</h3><p>Used ordered probit regression and found that health, education and class matter more than income for life satisfaction. <a href="https://drive.google.com/file/d/1i5Meg0DrLoRmv1B5xQYxcC_ko_CsUhb_/view?usp=sharing">Read the project</a></p></li>
+  </ul>
+</section>
+
+<section class="skills" id="skills">
+  <div class="band">
+    <h2>Skills and tools</h2>
+    <dl>
+      <div><dt>Stata</dt><dd>Data cleaning, survey estimation and econometric modelling with NSS and NFHS unit-level data.</dd></div>
+      <div><dt>Python</dt><dd>Data management, statistical analysis and machine learning models.</dd></div>
+      <div><dt>TreeAge Pro</dt><dd>Cost estimation and economic evaluation models that compare different ways of running a programme.</dd></div>
+      <div><dt>Econometrics</dt><dd>Logit, ordered probit and other regression models for survey data.</dd></div>
+      <div><dt>Health financing</dt><dd>Out-of-pocket and catastrophic spending, programme costing and National Health Mission budgets.</dd></div>
+      <div><dt>Writing and supervision</dt><dd>Research papers, technical reports and policy briefs. I also manage a cohort of research interns.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band cv" id="experience">
+  <div>
+    <h2>Experience</h2>
+    <ol>
+      <li><h3>Research Analyst</h3><p>Institute of Economic Growth</p><small>February 2024 to present</small></li>
+      <li><h3>Research Assistant, trade modelling in Nepal</h3><p>Crawford School of Public Policy</p><small>April to May 2024</small></li>
+    </ol>
+    <h2 id="education">Education</h2>
+    <ol>
+      <li><h3>BA (Honours) Economics</h3><p>University of Delhi, First Division</p><small>November 2022 to July 2025</small></li>
+      <li><h3>Summer School on Causal Inference and Applied Econometrics</h3><p>Institute of Economic Growth</p><small>July 2026</small></li>
+      <li><h3>Class 12, Commerce with Mathematics</h3><p>Happy School, 86.9%</p><small>2022</small></li>
+    </ol>
+    <p class="act"><a class="btn" href="resume.pdf" download="Utkarsh-Kherwal-resume.pdf">Download my resume</a></p>
+  </div>
+  <div id="certifications">
+    <h2>Certifications</h2>
+    <ol>
+      <li><h3>Regression Analysis: Simplify Complex Data Relationships</h3><p>Google, Coursera</p><small>2025</small></li>
+      <li><h3>Game Theory</h3><p>Stanford University, Coursera</p><small>2025</small></li>
+      <li><h3>Game Theory II: Advanced Applications</h3><p>Stanford University, Coursera</p><small>2025</small></li>
+      <li><h3>Introduction to Statistics</h3><p>Stanford University, Coursera</p><small>2024</small></li>
+      <li><h3>Get Started with Python</h3><p>Google, Coursera</p><small>2024</small></li>
+    </ol>
+  </div>
+</section>
+
+<section class="photos" id="photos">
+  <div class="band">
+    <h2>Photos from work</h2>
+    <div class="grid">
+      <figure class="a"><div class="pic"><img src="images/session.jpg" width="1500" height="823" loading="lazy" alt="Utkarsh speaking at a table beside a friend from the office, both with laptops open"></div><figcaption><b>Talking with the field team</b>In Ranchi for a three-day session on field data collection, November 2026</figcaption></figure>
+      <figure class="b"><div class="pic"><img src="images/reading.jpg" width="1100" height="1650" loading="lazy" alt="Utkarsh in a black shirt, looking down at some papers"></div><figcaption><b>Reading every line</b>One last look before we start</figcaption></figure>
+      <figure class="c"><div class="pic"><img src="images/notes.jpg" width="1500" height="1000" loading="lazy" alt="Utkarsh and a friend from the office writing notes together beside their laptops"></div><figcaption><b>Pen first, laptop second</b>Checking we wrote down the same thing</figcaption></figure>
+      <figure class="d"><div class="pic"><img src="images/listening.jpg" width="1500" height="1000" loading="lazy" alt="Utkarsh seated among other participants, listening"></div><figcaption><b>Taking it all in</b>My turn to sit back and listen</figcaption></figure>
+      <figure class="e"><div class="pic"><img src="images/selfie.jpg" width="1500" height="1000" loading="lazy" alt="Utkarsh and a friend from the office smiling in a selfie"></div><figcaption><b>Good company</b>The kind that makes a long day fly by</figcaption></figure>
+      <figure class="f"><div class="pic"><img src="images/airport.jpg" width="1500" height="1000" loading="lazy" alt="Utkarsh making a peace sign in a selfie with a friend at an airport gate"></div><figcaption><b>Ready for take-off</b>Boarding soon, vibes already checked in</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer id="contact">
+  <div class="band">
+    <h2>Let’s work together</h2>
+    <p>Write to me at <a href="mailto:utkarshkherwal2003@gmail.com">utkarshkherwal2003@gmail.com</a> or send me a message on LinkedIn.</p>
+    <p class="act"><a class="btn" href="https://www.linkedin.com/in/utkarsh-kherwal-827561213/">Message me on LinkedIn</a> <a class="line" href="https://github.com/utkarshkherwal">GitHub</a></p>
+    <p class="legal">© <span id="year">2026</span> Utkarsh Kherwal</p>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
