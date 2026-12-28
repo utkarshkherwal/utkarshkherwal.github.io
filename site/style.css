@@ -283,7 +283,7 @@ li.wait::before,dl>.wait::before{transform:scaleX(0)}
 #mini.talk .say{opacity:1;transform:none}
 #mini.talk .mini:not(.hang,.swing,.walk){animation:hop .5s var(--ease)}
 @keyframes hop{40%{translate:0 -14px}}
-@media(max-width:860px){#mini{bottom:calc(52px + env(safe-area-inset-bottom,0px))}#mini .mini{--u:2px}}
+@media(max-width:860px){#mini{bottom:calc(52px + env(safe-area-inset-bottom,0px))}#mini .mini{--u:2px}#mini.right .say{right:20px}}
 @media print{#mini,#load{display:none}}
 @supports(animation-timeline:scroll()){@media(prefers-reduced-motion:no-preference) and (min-width:701px){
   .intro{animation:lift linear both;animation-timeline:scroll();animation-range:0 90svh}

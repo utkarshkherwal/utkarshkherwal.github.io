@@ -304,10 +304,14 @@ const figure = mini.lastChild, say = mini.firstChild;
 const lines = ['Hi, I’m mini Utkarsh!', 'Your friendly neighbourhood research analyst.', 'Keep scrolling, I’ll swing along.', 'Good analysis runs on burgers.'];
 let place = 0, pacing = false, line = 0, quiet = 0, hungry = 0;
 let dodge = 0, fled = -1e4, tries = 0, tired = 0, home = 0;
+// On a phone he waits in the right-hand margin, so his web stays clear of the text, and swings out as the page scrolls.
+const phone = matchMedia('(max-width: 860px)');
+let outing = 0, back = 0;
+const edge = () => root.clientWidth - mini.offsetWidth + (phone.matches ? 8 : -12);
 const goal = () => {
-  const far = root.scrollHeight - innerHeight;
-  const room = root.clientWidth - mini.offsetWidth - 12;
-  return Math.min(Math.max(12 + (far > 0 ? scrollY / far : 0) * (room - 12) + dodge, 12), room);
+  const far = root.scrollHeight - innerHeight, room = edge();
+  const spot = phone.matches ? room - outing * room * .5 : 12 + (far > 0 ? scrollY / far : 0) * (room - 12);
+  return Math.min(Math.max(spot + dodge, 12), room);
 };
 const stand = () => {
   mini.style.transform = `translateX(${place}px)`;
@@ -350,7 +354,14 @@ function follow() {
 place = goal();
 stand();
 if (!calm.matches) rest();
-addEventListener('scroll', follow, { passive: true });
+addEventListener('scroll', () => {
+  if (phone.matches && !calm.matches) {
+    outing = Math.abs(Math.sin(scrollY / 450));
+    clearTimeout(back);
+    back = setTimeout(() => { outing = 0; follow(); }, 350);
+  }
+  follow();
+}, { passive: true });
 addEventListener('resize', follow);
 function speak(text) {
   say.textContent = text;
@@ -377,7 +388,7 @@ function scare(e) {
     return speak('Okay, you got me!');
   }
   fled = now;
-  const room = root.clientWidth - mini.offsetWidth - 12, leap = Math.min(260 + Math.random() * 180, room * .7);
+  const room = edge(), leap = Math.min(260 + Math.random() * 180, room * .7);
   const away = e.clientX < middle ? 1 : -1;
   let spot = place + away * leap;
   if (spot < 12 || spot > room) spot = place - away * leap; // cornered, so it swings over the top
